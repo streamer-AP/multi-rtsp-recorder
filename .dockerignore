@@ -1,0 +1,16 @@
+config.yaml
+.git
+.gitignore
+.claude/
+__pycache__
+*.pyc
+*.log
+data/
+docs/
+scripts/
+systemd/
+*.md
+LICENSE
+Dockerfile
+docker-compose.yml
+.dockerignore

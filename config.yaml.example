@@ -1,0 +1,92 @@
+# multi-rtsp-recorder configuration
+# Copy this file to config.yaml and edit with your settings:
+#   cp config.yaml.example config.yaml
+
+# ============================================================================
+# Stream definitions
+# ============================================================================
+# Each stream requires a name and RTSP URL. Set enabled: false to skip a stream.
+# Per-stream copy_mode overrides the global recording.copy_mode setting.
+streams:
+  - name: "camera_1"
+    url: "rtsp://username:password@192.168.1.100:554/stream1"
+    enabled: true
+    # copy_mode: true  # Optional: override global copy_mode for this stream
+
+  - name: "camera_2"
+    url: "rtsp://username:password@192.168.1.101:554/stream1"
+    enabled: true
+
+  # Add more streams as needed:
+  # - name: "camera_3"
+  #   url: "rtsp://username:password@192.168.1.102:554/stream1"
+  #   enabled: true
+
+# ============================================================================
+# Recording settings
+# ============================================================================
+recording:
+  output_dir: "/data/recordings"       # Base directory for recorded files
+  codec: "h264"                        # Video codec (h264)
+  preset: "medium"                     # x264 preset: ultrafast/superfast/veryfast/faster/fast/medium/slow/slower/veryslow
+  crf: 23                              # Constant Rate Factor (0-51, lower = better quality, 18-28 recommended)
+  segment_duration: 600                # Segment length in seconds (600 = 10 minutes)
+  threads_per_stream: 1                # CPU threads per encoding process
+  copy_mode: false                     # true = passthrough (no re-encoding, zero CPU), false = transcode
+  video_profile: "high"                # H.264 profile (baseline/main/high)
+  video_level: "4.1"                   # H.264 level
+  audio_codec: "aac"                   # Audio codec
+
+# ============================================================================
+# FFmpeg input settings
+# ============================================================================
+ffmpeg:
+  rtsp_transport: "tcp"                # RTSP transport protocol (tcp/udp)
+  rtsp_timeout: 10000000               # RTSP connection timeout in microseconds (10s)
+  buffer_size: "8192k"                 # Input buffer size
+  loglevel: "warning"                  # FFmpeg log level (quiet/panic/fatal/error/warning/info/verbose/debug)
+
+# ============================================================================
+# Reconnection settings
+# ============================================================================
+reconnect:
+  max_attempts: 5                      # Max consecutive reconnection attempts before marking FAILED
+  initial_delay: 5                     # Initial retry delay in seconds
+  max_delay: 60                        # Maximum retry delay in seconds (exponential backoff)
+
+# ============================================================================
+# Storage management
+# ============================================================================
+storage:
+  retention_days: 7                    # Days to keep recordings before auto-cleanup
+  alert_threshold: 85                  # Disk usage % to trigger warning and cleanup
+  critical_threshold: 95               # Disk usage % to stop all recordings
+
+# ============================================================================
+# Health monitoring
+# ============================================================================
+monitoring:
+  heartbeat_interval: 5                # Seconds between heartbeat updates from each recorder
+  heartbeat_timeout: 30                # Seconds before a missing heartbeat triggers restart
+  status_update_interval: 10           # Seconds between status file updates
+  health_check_interval: 10            # Seconds between health check cycles in manager
+  storage_check_interval: 300          # Seconds between storage/disk checks (300 = 5 min)
+
+# ============================================================================
+# Logging
+# ============================================================================
+logging:
+  level: "INFO"                        # Log level: DEBUG/INFO/WARNING/ERROR/CRITICAL
+  file: "/data/logs/rtsp-recorder.log" # Log file path
+  max_size: "10 MB"                    # Max log file size before rotation
+  retention: "7 days"                  # How long to keep old log files
+  console: true                        # Also output logs to console/stderr
+
+# ============================================================================
+# Web UI (optional status dashboard)
+# ============================================================================
+web_ui:
+  enabled: false                       # Set to true to enable the web status dashboard
+  host: "0.0.0.0"                      # Listen address
+  port: 8080                           # Listen port
+  refresh_interval: 30                 # Auto-refresh interval in seconds

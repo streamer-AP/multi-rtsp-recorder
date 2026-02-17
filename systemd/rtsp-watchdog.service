@@ -1,0 +1,12 @@
+[Unit]
+Description=Multi RTSP Recorder Watchdog
+After=rtsp-recorder.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/multi-rtsp-recorder/scripts/watchdog.sh
+# Optional: set webhook URL for alerts
+# Environment=WATCHDOG_WEBHOOK_URL=https://hooks.slack.com/services/xxx
+
+[Install]
+WantedBy=multi-user.target

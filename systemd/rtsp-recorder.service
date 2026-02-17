@@ -1,0 +1,20 @@
+[Unit]
+Description=Multi RTSP Video Stream Recorder
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/multi-rtsp-recorder
+ExecStart=/usr/bin/python3 /opt/multi-rtsp-recorder/main.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+# Resource limits
+LimitNOFILE=65536
+LimitNPROC=4096
+
+[Install]
+WantedBy=multi-user.target
